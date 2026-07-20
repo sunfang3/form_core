@@ -2,8 +2,8 @@
 
 module Fields
   class TextField < Field
-    serialize :validations, Validations::TextField
-    serialize :options, Options::TextField
+    serialize :validations, coder: Validations::TextField
+    serialize :options, coder: Options::TextField
 
     def stored_type
       :string

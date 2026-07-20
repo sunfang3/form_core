@@ -7,14 +7,14 @@ module Fields
     included do
       attribute :data_source_type, :string, default: DataSources::Empty.to_s
 
-      ::DataSource.descendants.each do |klass|
+      ::DataSources.types.each do |klass|
         key = :"#{klass.type_key}_data_source"
         embeds_one key, class_name: klass.to_s
         accepts_nested_attributes_for key
       end
 
       validates :data_source_type,
-                inclusion: { in: ->(_) { ::DataSource.descendants.map(&:to_s) } },
+                inclusion: { in: ->(_) { ::DataSources.types.map(&:to_s) } },
                 allow_blank: false
     end
 

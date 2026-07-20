@@ -2,8 +2,8 @@
 
 module Fields
   class AttachmentField < Field
-    serialize :validations, Validations::AttachmentField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::AttachmentField
+    serialize :options, coder: NonConfigurable
 
     def stored_type
       :integer

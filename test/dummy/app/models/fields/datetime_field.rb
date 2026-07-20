@@ -2,8 +2,8 @@
 
 module Fields
   class DatetimeField < Field
-    serialize :validations, Validations::DatetimeField
-    serialize :options, Options::DatetimeField
+    serialize :validations, coder: Validations::DatetimeField
+    serialize :options, coder: Options::DatetimeField
 
     def stored_type
       :datetime

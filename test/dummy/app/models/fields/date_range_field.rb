@@ -2,8 +2,8 @@
 
 module Fields
   class DateRangeField < Field
-    serialize :validations, Validations::DateRangeField
-    serialize :options, Options::DateRangeField
+    serialize :validations, coder: Validations::DateRangeField
+    serialize :options, coder: Options::DateRangeField
 
     def interpret_to(model, overrides: {})
       check_model_validity!(model)

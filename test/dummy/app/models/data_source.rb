@@ -50,5 +50,3 @@ class DataSource < FieldOptions
     end
   end
 end
-
-require_dependency "data_sources"

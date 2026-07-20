@@ -4,7 +4,7 @@ module Fields
   module Validations::Exclusion
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       embeds_one :exclusion, class_name: "Fields::Validations::Exclusion::ExclusionOptions"
       accepts_nested_attributes_for :exclusion
 

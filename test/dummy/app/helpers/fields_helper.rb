@@ -2,11 +2,11 @@
 
 module FieldsHelper
   def options_for_field_types(selected: nil)
-    options_for_select(Field.descendants.map { |klass| [klass.model_name.human, klass.to_s] }, selected)
+    options_for_select(Fields.types.map { |klass| [klass.model_name.human, klass.to_s] }, selected)
   end
 
   def options_for_data_source_types(selected: nil)
-    options_for_select(DataSource.descendants.map { |klass| [klass.model_name.human, klass.to_s] }, selected)
+    options_for_select(DataSources.types.map { |klass| [klass.model_name.human, klass.to_s] }, selected)
   end
 
   def field_label(form, field_name:)

@@ -9,10 +9,11 @@ module Forms
         type_key_seq.each do |type_key|
           if type_key.is_a? Hash
             type_key.each do |k, v|
-              klass = Fields::MAP[k]
-              raise ArgumentError, "Only nested form types can be key" unless k.attached_nested_form?
+              klass = Fields.fetch(k)
+              nested_types = [ Fields::NestedFormField, Fields::MultipleNestedFormField ]
+              raise ArgumentError, "Only nested form types can be key" unless nested_types.include?(klass)
 
-              field = fields.build type: Fields::MAP[type_key].to_s,
+              field = fields.build type: klass.to_s,
                                    section: sections.first,
                                    accessibility: "read_and_write"
               field.label = "#{klass.model_name.name.demodulize.titleize} #{field.name.to_s.split('_').last}"
@@ -23,10 +24,10 @@ module Forms
               field.save!
             end
           else
-            klass = Fields::MAP[type_key]
+            klass = Fields.fetch(type_key)
             raise ArgumentError, "Can't reflect field class by #{type_key}" unless klass
 
-            field = fields.build type: Fields::MAP[type_key].to_s,
+            field = fields.build type: klass.to_s,
                                  section: sections.first,
                                  accessibility: "read_and_write"
             field.label = "#{klass.model_name.name.demodulize.titleize} #{field.name.to_s.split('_').last}"
@@ -40,7 +41,7 @@ module Forms
 
     module ClassMethods
       DEFAULT_TYPE_KEY_SEQ =
-        Field.descendants.map(&:type_key) -
+        Fields.types.map(&:type_key) -
         %i[nested_form_field multiple_nested_form_field] -
         %i[attachment_field multiple_attachment_field] -
         %i[resource_select_field multiple_resource_select_field] -

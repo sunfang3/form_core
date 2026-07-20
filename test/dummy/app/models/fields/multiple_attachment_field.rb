@@ -2,8 +2,8 @@
 
 module Fields
   class MultipleAttachmentField < Field
-    serialize :validations, Validations::MultipleAttachmentField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::MultipleAttachmentField
+    serialize :options, coder: NonConfigurable
 
     def stored_type
       :integer

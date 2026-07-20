@@ -2,8 +2,8 @@
 
 module Fields
   class ResourceSelectField < Field
-    serialize :options, Options::ResourceSelectField
-    serialize :validations, Validations::ResourceSelectField
+    serialize :options, coder: Options::ResourceSelectField
+    serialize :validations, coder: Validations::ResourceSelectField
 
     def stored_type
       :string

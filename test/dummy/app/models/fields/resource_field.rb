@@ -2,8 +2,8 @@
 
 module Fields
   class ResourceField < Field
-    serialize :options, Options::ResourceField
-    serialize :validations, Validations::ResourceField
+    serialize :options, coder: Options::ResourceField
+    serialize :validations, coder: Validations::ResourceField
 
     def stored_type
       :integer

@@ -2,8 +2,8 @@
 
 module Fields
   class BooleanField < Field
-    serialize :validations, Validations::BooleanField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::BooleanField
+    serialize :options, coder: NonConfigurable
 
     def stored_type
       :boolean

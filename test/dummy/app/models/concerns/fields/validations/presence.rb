@@ -4,7 +4,7 @@ module Fields
   module Validations::Presence
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       attribute :presence, :boolean, default: false
     end
 

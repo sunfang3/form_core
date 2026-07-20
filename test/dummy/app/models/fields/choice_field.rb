@@ -2,8 +2,8 @@
 
 module Fields
   class ChoiceField < Field
-    serialize :validations, Validations::ChoiceField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::ChoiceField
+    serialize :options, coder: NonConfigurable
 
     def stored_type
       :integer

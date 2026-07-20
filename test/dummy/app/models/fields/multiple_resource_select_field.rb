@@ -2,8 +2,8 @@
 
 module Fields
   class MultipleResourceSelectField < Field
-    serialize :validations, Validations::MultipleResourceSelectField
-    serialize :options, Options::MultipleResourceSelectField
+    serialize :validations, coder: Validations::MultipleResourceSelectField
+    serialize :options, coder: Options::MultipleResourceSelectField
 
     def stored_type
       :string

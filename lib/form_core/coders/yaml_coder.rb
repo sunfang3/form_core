@@ -27,7 +27,7 @@ module FormCore
 
       decoded =
         if safe_mode?
-          YAML.safe_load(yaml, YAMLCoder.whitelist_classes)
+          YAML.safe_load(yaml, permitted_classes: YAMLCoder.whitelist_classes)
         else
           YAML.safe_load(yaml)
         end

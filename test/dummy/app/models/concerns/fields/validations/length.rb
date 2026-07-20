@@ -4,7 +4,7 @@ module Fields
   module Validations::Length
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       embeds_one :length, class_name: "Fields::Validations::Length::LengthOptions"
       accepts_nested_attributes_for :length
 

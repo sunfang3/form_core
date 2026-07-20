@@ -6,8 +6,8 @@ module Fields
       build_nested_form.save!
     end
 
-    serialize :validations, Validations::NestedFormField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::NestedFormField
+    serialize :options, coder: NonConfigurable
 
     def attached_nested_form?
       true

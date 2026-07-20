@@ -8,11 +8,12 @@ module FormCore::Concerns
       NAME_REGEX = /\A[a-z][a-z_0-9]*\z/.freeze
 
       included do
-        enum accessibility: { read_and_write: 0, readonly: 1, hidden: 2 },
-             _prefix: :access
+        enum :accessibility,
+             { read_and_write: 0, readonly: 1, hidden: 2 },
+             prefix: :access
 
-        serialize :validations
-        serialize :options
+        serialize :validations, coder: YAML
+        serialize :options, coder: YAML
 
         validates :name,
                   presence: true,

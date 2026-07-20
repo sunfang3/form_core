@@ -1,104 +1,83 @@
-Form Core
-====
+# Form Core
 
-A Rails engine providing ability to generate dynamic form.
+Form Core is a Rails engine for storing form definitions and turning them into
+typed, validated virtual models at runtime.
+
+This branch is intentionally current-only. It targets Ruby 4 and Rails 8 and
+does not preserve compatibility with earlier releases.
 
 ## Requirements
 
-### 0.1 branch
+- Ruby 4.0.5
+- Rails 8.1.3
+- ActiveEntity 8.1.0
 
-- MRI 2.5+
-- Rails 6.0+
+## Local development
 
-### 0.0.1 branch
+Keep Form Core and ActiveEntity next to each other:
 
-- MRI 2.3+
-- Rails 5.0+
+```text
+investigations/
+├── activeentity/
+└── form_core/
+```
 
-## Usage
+Then prepare and run the bundled demo application:
 
-See demo for now.
+```sh
+bundle install
+test/dummy/bin/setup
+bin/rails server
+```
 
-## Installation
+Open <http://localhost:3000>. The demo can create forms, edit fields, preview
+the generated form, and build a random form containing the full field catalog.
 
-Add this line to your Gemfile:
+Run the test suite with:
+
+```sh
+bundle exec rake test
+```
+
+## Installation in a local Rails application
+
+Until the 8.1 gems are published, reference both repositories from the
+application's Gemfile:
 
 ```ruby
-gem 'form_core'
+gem "activeentity", path: "../activeentity", require: "active_entity/railtie"
+gem "form_core", path: "../form_core"
 ```
 
-Or you may want to include the gem directly from GitHub:
+Install dependencies and copy the engine migrations:
+
+```sh
+bundle install
+bin/rails form_core:install:migrations
+bin/rails db:migrate
+```
+
+The engine supplies the reusable field concern and coders. The bundled demo is
+the reference implementation for the form, section, field subclasses, field
+options, validations, controllers, and views needed by a host application.
+
+At runtime a persisted form is converted into an ActiveEntity class:
 
 ```ruby
-gem 'form_core', github: 'rails-engine/form_core'
+virtual_model = form.to_virtual_model(model_name: "RegistrationForm")
+registration = virtual_model.new(full_name: "Ruby")
+
+registration.valid?
+registration.serializable_hash
 ```
 
-And then execute:
+## Testing both repositories
 
 ```sh
-$ bundle
+(cd ../activeentity && bundle exec rake test)
+bundle exec rake test
 ```
-
-Copy migrations
-
-```sh
-$ bin/rails form_core:install:migrations
-```
-
-Then do migrate
-
-```sh
-$ bin/rails db:migrate
-```
-
-## Demo
-
-Clone the repository.
-
-```sh
-$ git clone https://github.com/rails-engine/form_core.git
-```
-
-Change directory
-
-```sh
-$ cd form_core
-```
-
-Run bundler
-
-```sh
-$ bundle install
-```
-
-Preparing database
-
-```sh
-$ bin/rails db:migrate
-```
-
-Start the Rails server
-
-```sh
-$ bin/rails s
-```
-
-Open your browser, and visit `http://localhost:3000`
-
-## Contributing
-
-Bug report or pull request are welcome.
-
-### Make a pull request
-
-1. Fork it
-2. Create your feature branch (`git checkout -b my-new-feature`)
-3. Commit your changes (`git commit -am 'Add some feature'`)
-4. Push to the branch (`git push origin my-new-feature`)
-5. Create new Pull Request
-
-Please write unit test with your code if necessary.
 
 ## License
 
-The gem is available as open source under the terms of the [MIT License](http://opensource.org/licenses/MIT).
+Form Core is available under the [MIT License](https://opensource.org/licenses/MIT).

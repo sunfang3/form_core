@@ -4,7 +4,7 @@ module Fields
   module Validations::Confirmation
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       attribute :confirmation, :boolean, default: false
     end
 

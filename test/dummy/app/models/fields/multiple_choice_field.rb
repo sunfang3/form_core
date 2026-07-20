@@ -2,8 +2,8 @@
 
 module Fields
   class MultipleChoiceField < Field
-    serialize :validations, Validations::MultipleChoiceField
-    serialize :options, NonConfigurable
+    serialize :validations, coder: Validations::MultipleChoiceField
+    serialize :options, coder: NonConfigurable
 
     def stored_type
       :integer

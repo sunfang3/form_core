@@ -4,7 +4,7 @@ module Fields
   module Validations::Numericality
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       embeds_one :numericality, class_name: "Fields::Validations::Numericality::NumericalityOptions"
       accepts_nested_attributes_for :numericality
 

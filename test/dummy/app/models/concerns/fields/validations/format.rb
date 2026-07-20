@@ -4,7 +4,7 @@ module Fields
   module Validations::Format
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       embeds_one :format, class_name: "Fields::Validations::Format::FormatOptions"
       accepts_nested_attributes_for :format
 

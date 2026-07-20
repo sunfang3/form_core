@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Fields
-  %w[
+  TYPE_NAMES = %w[
     text boolean decimal integer
     date datetime
     choice multiple_choice
@@ -11,9 +11,15 @@ module Fields
     attachment multiple_attachment
     resource_select multiple_resource_select
     resource multiple_resource
-  ].each do |type|
-    require_dependency "fields/#{type}_field"
+  ].freeze
+
+  def self.types
+    TYPE_NAMES.map { |type| const_get("#{type.camelize}Field") }
   end
 
-  MAP = Hash[*Field.descendants.map { |f| [f.type_key, f] }.flatten]
+  def self.fetch(type_key)
+    class_name = type_key.to_s.camelize
+    class_name = "#{class_name}Field" unless class_name.end_with?("Field")
+    const_get(class_name)
+  end
 end

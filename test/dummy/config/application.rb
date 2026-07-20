@@ -18,14 +18,13 @@ require "rails/test_unit/railtie"
 Bundler.require(*Rails.groups)
 require "form_core"
 
-Dir[Pathname.new(File.dirname(__FILE__)).realpath.parent.join("lib", "monkey_patches", "*.rb")].map do |file|
-  require file
-end
-
 module Dummy
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.0
+    config.load_defaults 8.1
+
+    # The demo stores attachments but does not render transformed variants.
+    config.active_storage.variant_processor = :disabled
 
     # Settings in config/environments/* take precedence over those specified here.
     # Application configuration should go into files in config/initializers

@@ -18,9 +18,10 @@ Gem::Specification.new do |s|
   It's would make such as dynamic fields of model or questionnaire easily.
   TEXT
   s.license = "MIT"
+  s.required_ruby_version = ">= 4.0.5"
 
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.md"]
 
-  #s.add_dependency "activeentity", ">= 6.1.0"
-  s.add_dependency "rails", ">= 6.1", "< 8"
+  s.add_dependency "activeentity", "= 8.1.0"
+  s.add_dependency "rails", "= 8.1.3"
 end

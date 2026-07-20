@@ -15,36 +15,25 @@ gem "activeentity", path: "../activeentity"
 # Git. Remember to move these dependencies to your gemspec before releasing
 # your gem to rubygems.org.
 
-gem "rails", "~> 7.0.0"
-gem "sqlite3"
+gem "rails", "8.1.3"
+gem "sqlite3", "~> 2.8"
 
 # To support ES6
 gem "sprockets", "~> 4.0"
-# Support ES6
-gem "babel-transpiler"
-# Use CoffeeScript for .coffee assets and views
-# gem "coffee-rails", "~> 4.2"
-# Use SCSS for stylesheets
-gem "sassc-rails"
-# Use Uglifier as compressor for JavaScript assets
-gem "uglifier", ">= 1.3.0"
-
-gem "bulma-rails"
+gem "sprockets-rails", "~> 3.5"
 gem "jquery-rails"
 gem "selectize-rails"
 gem "turbolinks"
 
 # Use Puma as the app server
-gem "puma"
+gem "puma", "~> 7.0"
 
 # Access an IRB console on exception pages or by using <%= console %> anywhere in the code.
 gem "listen", ">= 3.2"
 gem "web-console", group: :development
-# Call "byebug" anywhere in the code to stop execution and get a debugger console
-gem "byebug", platforms: %i[mri mingw x64_mingw]
 
 gem "timeliness-i18n"
-gem "validates_timeliness", "~> 5.0.0.alpha1"
+gem "validates_timeliness"
 
 gem "acts_as_list"
 gem "cocoon"

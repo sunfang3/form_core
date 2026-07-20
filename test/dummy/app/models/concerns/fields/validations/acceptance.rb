@@ -4,7 +4,7 @@ module Fields
   module Validations::Acceptance
     extend ActiveSupport::Concern
 
-    included do
+    prepended do
       attribute :acceptance, :boolean, default: false
     end
 

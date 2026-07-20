@@ -1,7 +1,11 @@
 # frozen_string_literal: true
 
 module DataSources
-  %w[empty dictionary].each do |type|
-    require_dependency "data_sources/#{type}"
+  TYPE_NAMES = %w[empty dictionary].freeze
+
+  def self.types
+    TYPE_NAMES.map do |type|
+      const_get(type.camelize)
+    end
   end
 end

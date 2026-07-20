@@ -10,27 +10,26 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema.define(version: 2021_01_08_214331) do
-
+ActiveRecord::Schema[8.1].define(version: 2021_01_08_214331) do
   create_table "active_storage_attachments", force: :cascade do |t|
-    t.string "name", null: false
-    t.string "record_type", null: false
-    t.integer "record_id", null: false
     t.integer "blob_id", null: false
-    t.datetime "created_at", null: false
+    t.datetime "created_at", precision: nil, null: false
+    t.string "name", null: false
+    t.integer "record_id", null: false
+    t.string "record_type", null: false
     t.index ["blob_id"], name: "index_active_storage_attachments_on_blob_id"
     t.index ["record_type", "record_id", "name", "blob_id"], name: "index_active_storage_attachments_uniqueness", unique: true
   end
 
   create_table "active_storage_blobs", force: :cascade do |t|
-    t.string "key", null: false
-    t.string "filename", null: false
-    t.string "content_type"
-    t.text "metadata"
-    t.string "service_name", null: false
     t.bigint "byte_size", null: false
     t.string "checksum", null: false
-    t.datetime "created_at", null: false
+    t.string "content_type"
+    t.datetime "created_at", precision: nil, null: false
+    t.string "filename", null: false
+    t.string "key", null: false
+    t.text "metadata"
+    t.string "service_name", null: false
     t.index ["key"], name: "index_active_storage_blobs_on_key", unique: true
   end
 
@@ -41,60 +40,60 @@ ActiveRecord::Schema.define(version: 2021_01_08_214331) do
   end
 
   create_table "choices", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "field_id"
     t.text "label", null: false
-    t.bigint "field_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
     t.integer "position"
+    t.datetime "updated_at", null: false
     t.index ["field_id"], name: "index_choices_on_field_id"
   end
 
   create_table "dictionaries", force: :cascade do |t|
-    t.string "value", default: "", null: false
+    t.datetime "created_at", null: false
     t.string "scope", default: "", null: false
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
+    t.datetime "updated_at", null: false
+    t.string "value", default: "", null: false
     t.index ["scope"], name: "index_dictionaries_on_scope"
     t.index ["value"], name: "index_dictionaries_on_value"
   end
 
   create_table "fields", force: :cascade do |t|
-    t.string "name", null: false
     t.integer "accessibility", null: false
-    t.text "validations"
-    t.text "options"
-    t.string "type", null: false
+    t.datetime "created_at", precision: nil, null: false
     t.integer "form_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "label", default: ""
     t.string "hint", default: ""
-    t.integer "section_id"
+    t.string "label", default: ""
+    t.string "name", null: false
+    t.text "options"
     t.integer "position"
+    t.integer "section_id"
+    t.string "type", null: false
+    t.datetime "updated_at", precision: nil, null: false
+    t.text "validations"
     t.index ["form_id"], name: "index_fields_on_form_id"
     t.index ["section_id"], name: "index_fields_on_section_id"
     t.index ["type"], name: "index_fields_on_type"
   end
 
   create_table "forms", force: :cascade do |t|
-    t.string "type", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "title", default: ""
-    t.text "description", default: ""
+    t.integer "attachable_id"
     t.string "attachable_type"
-    t.bigint "attachable_id"
+    t.datetime "created_at", precision: nil, null: false
+    t.text "description", default: ""
+    t.string "title", default: ""
+    t.string "type", null: false
+    t.datetime "updated_at", precision: nil, null: false
     t.index ["attachable_type", "attachable_id"], name: "index_forms_on_attachable_type_and_attachable_id"
     t.index ["type"], name: "index_forms_on_type"
   end
 
   create_table "sections", force: :cascade do |t|
-    t.string "title", default: ""
+    t.datetime "created_at", null: false
+    t.integer "form_id"
     t.boolean "headless", default: false, null: false
-    t.bigint "form_id"
-    t.datetime "created_at", precision: 6, null: false
-    t.datetime "updated_at", precision: 6, null: false
     t.integer "position"
+    t.string "title", default: ""
+    t.datetime "updated_at", null: false
     t.index ["form_id"], name: "index_sections_on_form_id"
   end
 

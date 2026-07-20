@@ -19,7 +19,7 @@ class Field < ApplicationRecord
             presence: true
   validates :type,
             inclusion: {
-              in: ->(_) { Field.descendants.map(&:to_s) }
+              in: ->(_) { Fields.types.map(&:to_s) }
             },
             allow_blank: false
 
@@ -66,5 +66,3 @@ class Field < ApplicationRecord
       options.interpret_to(model, name, accessibility)
     end
 end
-
-require "fields"
